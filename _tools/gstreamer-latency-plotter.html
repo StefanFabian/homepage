@@ -1,0 +1,107 @@
+---
+name: GStreamer Latency Plotter
+summary: This small webtool plots the latency for all pipeline elements and the total latency per frame for your gstreamer pipeline.
+layout: default
+fullwidth: true
+---
+<h1>GStreamer Latency Plotter</h1>
+<p>
+  {{ page.summary }}
+</p>
+<p>
+  Run your gstreamer pipeline / server with the following prefix:<br />
+</p>
+
+<pre
+  class="code"><code>GST_DEBUG_COLOR_MODE=off GST_TRACERS="latency(flags=pipeline+element)" GST_DEBUG=GST_TRACER:7 GST_DEBUG_FILE=traces.log </code></pre>
+
+<p>
+  Upload the log:<br />
+  <input type="file" id="file-input" /><br />
+  <button onclick="updateFile()">Plot</button>
+</p>
+
+<div id="plot"></div>
+
+<script src="/assets/js/plotly.js"></script>
+<script lang="typescript">
+  
+  function updateFile() {
+    const input = document.getElementById("file-input");
+    var file = input.files[0];
+    if (!file) {
+      document.getElementById("plot").innerHTML = "<b>No file selected!</b>"
+      return;
+    }
+    document.getElementById("plot").innerHTML = ""
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      var contents = e.target.result;
+      loadContents(contents);
+    };
+    reader.readAsText(file);
+  }
+
+  function loadContents(contents) {
+    let lastIndex = -1
+    const regex = /[^\r\n]+/g
+    let elements = {}
+    let latencies = []
+    let match
+    while ((match = regex.exec(contents)) != null) {
+      const line = match[0]
+      const content = line.split(/\s+/)
+      if (content[3] != "TRACE") continue;
+      let type = content[6].substr(0, content[6].length - 1)
+      let entry = {}
+      if (type != "element-latency" && type != "latency") continue;
+      for (let i = 7; i < content.length; i++) {
+        let prop = content[i].split("=")
+        if (prop.length != 2) {
+          console.log(line, prop)
+          continue
+        }
+        let val = prop[1].replace(/\([^)]+\)/, "")
+        entry[prop[0]] = val.substr(0, val.length - 1)
+      }
+      if (type == "element-latency") {
+        const name = entry["element"]
+        if (!elements[name]) elements[name] = []
+        elements[name].push(entry)
+      } else if (type == "latency") {
+        latencies.push(entry)
+      }
+    }
+    let elementNames = Object.keys(elements)
+    let means = elementNames.map(key => elements[key].reduce((sum, x) => sum + Number(x["time"]), 0) / elements[key].length)
+    // TODO: maybe output more info such as mean, variance and min / max
+
+    // Create plot
+    const layout = {
+      'title': 'Latency per element',
+      xaxis: {title: 'Time (s)'},
+      yaxis: {title: 'Latency (ms)'}
+    }
+    let data = []
+    data.push(createTrace("Total", latencies))
+    for (let elementName of elementNames) {
+      let trace = createTrace(elementName, elements[elementName])
+      data.push(trace)
+    }
+    Plotly.newPlot('plot', data, layout)
+  }
+
+  function createTrace(name, entries) {
+    let trace = {
+      x: [],
+      y: [],
+      mode: 'lines',
+      name: name
+    }
+    for (let entry of entries) {
+      trace.x.push(Number(entry["ts"]) / 1E9)
+      trace.y.push(Number(entry["time"]) / 1E6)
+    }
+    return trace
+  }
+</script>

@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
   </head>
   <body>
-    <div class="wrapper">
+    <div class="wrapper{% if page.fullwidth %} full-width{% endif %}">
       <header>
 
         {% if site.logo %}
@@ -31,6 +31,13 @@
           <a href="https://www.linkedin.com/in/{{ site.github_username }}" target="_blank"><i class="fa fa-brands fa-linkedin"></i></a>
         </div>
         <strong>E-Mail: {% include email.html data="t92Yu4WYpJWYm5WYmVGdzBEdjFGdu92Y" %}</strong>
+
+        <h2 class="mt-2">Skills</h2>
+        <div class="skills">
+          {% for skill in site.skills %}
+          <span title="{{ skill.summary }}" class="chip level-{{skill.level}}">{{ skill.name }}</span>
+          {% endfor %}
+        </div>
 
       </header>
       <section>

@@ -1,5 +1,10 @@
 @import "fonts";
 
+$buttonColor: "gray";
+$highlightColor: #069;
+$highlightTextColor: #fff;
+$highlightActiveColor: #267CB9;
+
 body {
   background-color: #e8e8e8;
   font: 16px/1.5 "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -61,9 +66,29 @@ blockquote {
   font-style:italic;
 }
 
+button {
+  border: 1px solid $buttonColor;
+  border-radius: 8px;
+  padding: 8px 32px;
+  margin: 8px 0 ;
+}
+
+button:hover {
+  background-color: $highlightColor;
+  color: white;
+}
+
+button:active {
+  background-color: $highlightActiveColor;
+}
+
 code, pre {
   font-family:Monaco, Bitstream Vera Sans Mono, Lucida Console, Terminal, Consolas, Liberation Mono, DejaVu Sans Mono, Courier New, monospace;
   color:#333;
+  width: 0;
+  min-width: 100%;
+  min-width: calc(100% - 30px);
+  overflow-x: auto;
 }
 
 pre {
@@ -140,6 +165,23 @@ hr {
   background: #f2f2f2;
 }
 
+.wrapper.full-width {
+  max-width: 100%;
+  max-width: calc(100vw - 4rem);
+}
+
+.mt-1 {
+  margin-top: 1rem;
+}
+
+.mt-2 {
+  margin-top: 2rem;
+}
+
+.mt-4 {
+  margin-top: 4rem;
+}
+
 // ===============
 //     HEADER
 // ===============
@@ -185,7 +227,13 @@ section {
   padding: 32px 16px;
 }
 
-.open-source-projects { margin-bottom: 24px; }
+.chip {
+  display: inline-block;
+  background-color: $highlightColor;
+  color: $highlightTextColor;
+  border-radius: 2rem;
+  padding: 0.5rem 1rem;
+}
 
 .card {
   display: flex;
@@ -220,6 +268,22 @@ section {
       i { font-size: 32px; }
       img { margin: 4px; }
     }
+  }
+}
+
+a:has( .card) {
+  color: unset;
+
+  p {
+    font-weight: normal;
+  }
+}
+
+a:hover:has( .card) {
+  color: unset;
+
+  .card {
+  box-shadow: 0 6px 3px -2px rgba(0, 0, 0, 0.2), 0 3px 3px 0 rgba(0, 0, 0, 0.15), 0 3px 9px 0 rgba(0, 0, 0, 0.1);
   }
 }
 
@@ -295,6 +359,7 @@ footer {
   }
 
   header {
+    flex-grow: 0;
     padding: 24px 16px;
     box-shadow: 2px 0 4px -1px #888;
   }

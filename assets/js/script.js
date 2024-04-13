@@ -40,3 +40,22 @@ function toggleNavigation() {
     navigation.classList.add('open')
   }
 }
+
+document.querySelectorAll("pre.code").forEach(pre => {
+  if (!navigator.clipboard) return
+  let code = pre.querySelector("code") ?? null
+  if (!code) return
+  let button = document.createElement("button")
+  button.innerHTML = "&#x2398;"
+  button.className = "copy"
+  pre.appendChild(button);
+  button.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(code.innerText)
+    button.innerHTML = "COPIED &#x2713;"
+    button.disabled = true
+    window.setTimeout(() => {
+      button.innerHTML = "&#x2398;"
+      button.disabled = false
+    }, 4000)
+  })
+})

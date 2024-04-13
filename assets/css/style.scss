@@ -2,3 +2,73 @@
 ---
 
 @import "theme";
+
+
+.open-source-projects { margin-bottom: 32px; }
+
+.tools { margin-bottom: 32px; }
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.level-1 {
+  font-size: 0.7rem;
+}
+
+.level-2 {
+  font-size: 0.85rem;
+}
+
+.level-3 {
+  font-size: 1rem;
+}
+
+.level-4 {
+  font-size: 1.2rem;
+}
+
+.level-5 {
+  font-size: 1.5rem;
+}
+
+pre.code {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  padding: 0.5rem 0.5rem 0 0.5rem;
+  min-height: 2rem;
+  box-sizing: border-box;
+  width: 100%;
+
+  code {
+    flex-grow: 1;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    min-width: 0;
+  }
+
+  button.copy {
+    flex: 0 0 auto;
+    height: 3rem;
+    border: none;
+    border-top-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-top-right-radius: 0;
+    align-self: baseline;
+    margin: -0.5rem -0.5rem 0 0.5rem;
+    padding: 0.5rem 1.5rem;
+    font-size: 1.5rem;
+
+
+    &:disabled, &:disabled:hover {
+      background-color: $highlightActiveColor;
+      color: $highlightTextColor;
+      font-size: 0.75rem;
+    }
+  }
+}

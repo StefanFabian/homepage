@@ -1,0 +1,14 @@
+<div class="card">
+  {% if project.image %}
+  <!-- <img src="{{ site.baseurl }}/assets/images/opensource/{{ project.image }}" class="card-header-image"/> -->
+  {% endif %}
+  <div class="card-content">
+    <h3>{{ tool.name }}</h3>
+    {{ tool.summary | markdownify }}
+  </div>
+  <div class="card-footer">
+    <a href="{{ tool.url }}" title="Open tool" class="github-info">
+      <i alt="Open" class="fa-solid fa-up-right-from-square"></i>
+    </a>
+  </div>
+</div>

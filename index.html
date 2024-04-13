@@ -19,6 +19,14 @@ layout: default
 {% endfor %}
 </div>
 
+<h2>Online Tools</h2>
+<div class="tools">
+{% for tool in site.tools %}
+  {% include tool-card.html name=tool.name %}
+{% endfor %}
+</div>
+<p></p>
+
 <h2>Noteworthy Events</h2>
 
 <div class="events">

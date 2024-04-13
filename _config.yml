@@ -9,6 +9,10 @@ collections:
     output: false
   opensource:
     output: false
+  skills:
+    output: false
+  tools:
+    output: true
 
 # Build settings
 exclude:
