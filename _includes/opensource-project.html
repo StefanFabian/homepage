@@ -1,13 +1,5 @@
 {% assign project = site.opensource | find: "name", include.name %}
-{% if project.github %}
-  {% assign github = project.github %}
-{% elsif project.githubUser %}
-  {% assign github = "https://github.com/" | append: project.githubUser %}
-  {% if project.githubRepo %}
-    {% assign github = github | append: '/' | append: project.githubRepo %}
-  {% endif %}
-{% endif %}
-<div class="card">
+<div class="card project">
   {% if project.image %}
   <!-- <img src="{{ site.baseurl }}/assets/images/opensource/{{ project.image }}" class="card-header-image"/> -->
   {% endif %}
@@ -22,17 +14,12 @@
       <img alt="ROS Logo" src="{{ site.baseurl }}/assets/images/logos/ROS_Logo.png" width="80" class="plain d-block"/>
     </a>
     {% endif %}
-    {% if github %}
-    <a href="{{ github }}" title="View on GitHub" class="github-info">
-      <i alt="GitHub Logo" class="fa-brands fa-github"></i>
-      {% if project.githubUser %}
-        {% if project.githubRepo %}
-        <img alt="GitHub Repo's stars" src="https://img.shields.io/github/stars/{{project.githubUser}}/{{project.githubRepo}}?color=green" class="plain as-left">
-        {% else %}
-        <img alt="GitHub Org's stars" src="https://img.shields.io/github/stars/{{project.githubUser}}?color=green" class="plain as-left">
-        {% endif %}
-      {% endif %}
+    {% for repo in project.repos %}
+    <a href="https://github.com/{{ repo.githubUser }}/{{ repo.githubRepo }}" title="{{ repo.label }} on GitHub" class="github-info">
+      <i class="fa-brands fa-github" aria-hidden="true"></i>
+      <span class="repo-label">{{ repo.label }}</span>
+      <img alt="GitHub stars of {{ repo.githubRepo }}" src="https://img.shields.io/github/stars/{{ repo.githubUser }}/{{ repo.githubRepo }}?color=green&style=flat-square&label=%E2%98%85" class="plain as-left">
     </a>
-    {% endif %}
+    {% endfor %}
   </div>
 </div>

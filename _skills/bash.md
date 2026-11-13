@@ -1,5 +1,5 @@
 ---
 name: Bash
 level: 3
-summary: 10+ years experience for simple convenience and automation scripts
+summary: Proficient - 10+ years of experience with simple convenience and automation scripts
 ---

@@ -1,5 +1,9 @@
 # Building and running the website locally
 
+With Docker: `docker compose up`, then open <http://localhost:4000>.
+
+Without Docker:
+
 1. [Install jekyll](https://jekyllrb.com/docs/installation/)
 2. (Optional) Update gems including bundle
    ```

@@ -28,14 +28,29 @@
 
         <div class="socials">
           <a href="https://www.github.com/{{ site.github_username }}" target="_blank"><i class="fa fa-brands fa-github"></i></a>
-          <a href="https://www.linkedin.com/in/{{ site.github_username }}" target="_blank"><i class="fa fa-brands fa-linkedin"></i></a>
+          <a href="https://www.linkedin.com/in/{{ site.linkedin }}" target="_blank"><i class="fa fa-brands fa-linkedin"></i></a>
         </div>
         <strong>E-Mail: {% include email.html data="t92Yu4WYpJWYm5WYmVGdzBEdjFGdu92Y" %}</strong>
 
         <h2 class="mt-2">Skills</h2>
         <div class="skills">
           {% for skill in site.skills %}
+          {% assign details = skill.content | strip %}
+          {% if details != "" %}
+          <button type="button" title="{{ skill.summary }}" class="chip level-{{skill.level}}" onclick="document.getElementById('skill-{{ forloop.index }}').showModal()">
+            {{ skill.name }}<span class="more" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+          </button>
+          <dialog id="skill-{{ forloop.index }}" class="skill-dialog" aria-labelledby="skill-{{ forloop.index }}-title">
+            <div class="skill-dialog-content">
+              <form method="dialog"><button class="close" aria-label="Close">&times;</button></form>
+              <h3 id="skill-{{ forloop.index }}-title">{{ skill.name }}</h3>
+              <p>{{ skill.summary }}</p>
+              {{ details | markdownify }}
+            </div>
+          </dialog>
+          {% else %}
           <span title="{{ skill.summary }}" class="chip level-{{skill.level}}">{{ skill.name }}</span>
+          {% endif %}
           {% endfor %}
         </div>
 

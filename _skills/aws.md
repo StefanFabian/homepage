@@ -1,5 +1,5 @@
 ---
 name: AWS
-level: 2
+level: 1
 summary: Deployed some hobby projects using API Gateway + Lambda + S3
 ---

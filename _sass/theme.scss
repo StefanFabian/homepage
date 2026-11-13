@@ -160,7 +160,7 @@ hr {
 .wrapper {
   display: flex;
   flex-direction: column;
-  max-width:1000px;
+  max-width:1200px;
   margin:0 auto;
   background: #f2f2f2;
 }
@@ -232,7 +232,7 @@ section {
   background-color: $highlightColor;
   color: $highlightTextColor;
   border-radius: 2rem;
-  padding: 0.5rem 1rem;
+  padding: 0.45em 0.9em;
 }
 
 .card {
@@ -258,6 +258,7 @@ section {
     display: flex;
     flex: 0 0 auto;
     align-items: center;
+    gap: 12px;
     text-align: center;
 
     .github-info {
@@ -267,6 +268,7 @@ section {
 
       i { font-size: 32px; }
       img { margin: 4px; }
+      .repo-label { font-size: 12px; line-height: 1; }
     }
   }
 }
@@ -287,6 +289,50 @@ a:hover:has( .card) {
   }
 }
 
+// Text with an image beside it, image wraps below when space is tight
+.with-image {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+
+  > :first-child { flex: 1 1 280px; }
+
+  > img, > a {
+    flex: 0 0 auto;
+    width: 260px;
+    max-width: 100%;
+    margin: 0 auto; // centers the image once wrapped
+  }
+
+  > a { cursor: zoom-in; }
+
+  > img, > a img {
+    display: block;
+    border-radius: 4px;
+    mix-blend-mode: multiply; // blends white image backgrounds into the page
+  }
+}
+
+// Enlarged view of an image, click anywhere or Esc closes
+.image-dialog {
+  max-width: none; // size is limited by the image instead
+  max-height: none;
+  padding: 0;
+  border: none;
+  background: #fafafa;
+  border-radius: 4px;
+  cursor: zoom-out;
+
+  &::backdrop { background: rgba(0, 0, 0, 0.7); }
+
+  img {
+    display: block;
+    max-width: calc(100vw - 3em);
+    max-height: calc(100vh - 3em);
+  }
+}
+
 .event {
   display: flex;
   flex-direction: row;
@@ -297,6 +343,7 @@ a:hover:has( .card) {
     font-weight: bold;
     font-size: 1.17em;
     color: #267CB9;
+    text-align: center;
   }
 
   .icon {
@@ -331,10 +378,28 @@ a:hover:has( .card) {
       border-radius: 50%;
       z-index: 1;
     }
+
+    .place {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      margin: 4px 0 0 4px;
+      z-index: 2;
+      background: #d4a017;
+      color: #fff;
+      font-weight: bold;
+      font-size: 11px;
+      line-height: 1;
+      padding: 3px 5px;
+      border-radius: 1em;
+      border: 2px solid #fafafa;
+    }
   }
 
 
   .content {
+    flex: 1;
+    min-width: 0; // lets the image shrink on narrow screens instead of overflowing
     padding: 16px 0;
     h3 { margin-bottom: 8px; }
     p { margin-bottom: 0; }
@@ -343,6 +408,13 @@ a:hover:has( .card) {
 
 .event:first-child .line { top: 50%; }
 .event:last-child .line { bottom: 50%; }
+
+// Continuation of the previous event, year and icon hidden but kept for their width
+.event.continued {
+  .year, .fa { visibility: hidden; }
+  .content { padding-top: 0 !important; }
+}
+.event:has(+ .continued) .content { padding-bottom: 0 !important; }
 
 footer {
   margin-top: 48px;
@@ -385,8 +457,14 @@ footer {
         color: #ffffff;
         font-size: 48px;
       }
+
+      .place {
+        margin: 18px 0 0 14px;
+        font-size: 16px;
+        padding: 4px 8px;
+      }
     }
-    
+
     .content {
       padding: 32px 0;
     }

@@ -1,7 +1,12 @@
 ---
 name: ROS Babel Fish
-githubUser: StefanFabian
-githubRepo: ros_babel_fish
-order: 20
+repos:
+  - label: ROS
+    githubUser: StefanFabian
+    githubRepo: ros_babel_fish
+  - label: ROS 2
+    githubUser: LOEWE-emergenCITY
+    githubRepo: ros_babel_fish
+order: 40
 ---
-Allows introspection into ROS messages and to communicate from C++ using ROS message types that are unknown at compile time.
+Allows introspection into ROS and ROS 2 messages and to communicate from C++ using message, service and action types that are unknown at compile time.

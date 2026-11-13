@@ -1,16 +1,39 @@
 {% assign event = site.events | find: "name", include.name %}
-
-<div class="event">
+{% assign parts = event.content | split: '<!--more-->' %}
+{% capture year %}
   <div class="year">
     {{ event.date | date: '%Y' }}
+    {% if event.start %}<br/>&ndash;<br/>{{ event.start | date: '%Y' }}{% endif %}
   </div>
+{% endcapture %}
+
+<div class="event">
+  {{ year }}
   <div class="icon">
     <span class="line"></span>
     <i class="fa fa-solid fa-{{ event.icon }}"></i>
+    {% if event.place %}<span class="place">{{ event.place }}</span>{% endif %}
   </div>
-  <div class="content">
-    <h3>{{ event.name }}</h3>
-    {{ event.content | markdownify }}
+  <div class="content with-image">
+    <div>
+      <h3>{{ event.name }}</h3>
+      {{ parts[0] | markdownify }}
+    </div>
+    {% if event.image %}
+    {% assign image = '/assets/img/' | append: event.image | relative_url %}
+    <a href="{{ image }}" title="Enlarge image" onclick="this.nextElementSibling.showModal(); return false"><img src="{{ image }}" alt="{{ event.image_alt }}"/></a>
+    <dialog class="image-dialog" aria-label="{{ event.image_alt }}" onclick="this.close()"><img src="{{ image }}" alt="{{ event.image_alt }}"/></dialog>
+    {% endif %}
   </div>
 </div>
-
+{% if parts.size > 1 %}
+{%- comment -%} Text after <!--more--> continues the timeline below, so year and icon stay centered on the first part {%- endcomment -%}
+<div class="event continued">
+  {{ year | replace: 'class="year"', 'class="year" aria-hidden="true"' }}
+  <div class="icon">
+    <span class="line"></span>
+    <i class="fa fa-solid fa-{{ event.icon }}" aria-hidden="true"></i>
+  </div>
+  <div class="content">{{ parts[1] | markdownify }}</div>
+</div>
+{% endif %}

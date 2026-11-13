@@ -1,5 +1,5 @@
 ---
 name: JS/TS + Vue
-level: 3
-summary: 10+ years of hobby projects 
+level: 2
+summary: Hobby projects
 ---

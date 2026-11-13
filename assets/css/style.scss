@@ -6,7 +6,46 @@
 
 .open-source-projects { margin-bottom: 32px; }
 
+.card.project {
+  flex-wrap: wrap; // repo links move below the text when it would get narrower than its flex-basis
+  row-gap: 8px;
+
+  .card-content { flex: 1 1 220px; }
+  .card-footer { margin-left: auto; } // keeps repo links right-aligned, also once wrapped
+}
+
 .tools { margin-bottom: 32px; }
+
+.publications {
+  list-style: none;
+  padding: 0;
+
+  li {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  strong { color: #494949; }
+  .me { color: #222; white-space: nowrap; }
+
+  .pub-year {
+    flex: 0 0 auto;
+    font-weight: bold;
+    color: $highlightActiveColor;
+  }
+
+  .pub-type {
+    display: inline-block;
+    font-size: 11px;
+    line-height: 1;
+    padding: 3px 6px;
+    margin-right: 4px;
+    border-radius: 1em;
+    background: #e5e5e5;
+    color: #494949;
+  }
+}
 
 .skills {
   display: flex;
@@ -16,12 +55,70 @@
   align-items: center;
 }
 
+button.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding-right: 0.45em;
+  border: none;
+  margin: 0;
+  font-family: inherit;
+  line-height: inherit; // buttons default to 'normal', would be shorter than span chips
+  cursor: pointer;
+  transition: background-color 0.15s;
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.3em;
+    height: 1.3em;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+    font-size: 0.75em;
+    transition: background-color 0.15s;
+  }
+
+  &:hover { background-color: $highlightActiveColor; }
+  &:hover .more { background: rgba(255, 255, 255, 0.4); }
+  &:focus-visible { outline: 2px solid $highlightActiveColor; outline-offset: 2px; }
+}
+
+.skill-dialog {
+  max-width: min(600px, calc(100vw - 32px));
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+  color: #727272;
+
+  &::backdrop { background: rgba(0, 0, 0, 0.4); }
+
+  .skill-dialog-content { padding: 24px; }
+
+  h3 { margin: 0 32px 8px 0; }
+  ul { margin-bottom: 0; padding-left: 20px; }
+  li { margin-bottom: 8px; }
+
+  .close {
+    float: right;
+    margin: -12px -12px 0 0;
+    padding: 0 8px;
+    border: none;
+    background: none;
+    color: inherit; // global button:hover would turn it white on the white dialog
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+  }
+}
+
 .level-1 {
-  font-size: 0.7rem;
+  font-size: 0.65rem;
 }
 
 .level-2 {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
 }
 
 .level-3 {
@@ -29,11 +126,11 @@
 }
 
 .level-4 {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
 }
 
 .level-5 {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
 }
 
 pre.code {

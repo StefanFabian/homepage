@@ -1,5 +1,5 @@
 ---
 name: Python
 level: 3
-summary: Experienced - 7+ years of infrequent use
+summary: Proficient - 10+ years of infrequent use
 ---

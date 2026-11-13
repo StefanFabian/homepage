@@ -9,6 +9,8 @@ collections:
     output: false
   opensource:
     output: false
+  publications:
+    output: false
   skills:
     output: false
   tools:
@@ -19,3 +21,5 @@ exclude:
   - obfuscate.py
   - Gemfile
   - Gemfile.lock
+  - docker-compose.yml
+  - vendor

@@ -4,11 +4,37 @@ layout: default
 <h2>About Me</h2>
 
 <p>
-  I'm a robotics researcher at the Technical University of Darmstadt focusing on ground
-  robot navigation in rescue contexts (harsh and unknown terrain).
-  However, for legacy reasons I also work a bit on UI and have released some cool libraries
-  and plugins that help robotics enthusiasts to create great looking UIs with little effort.
+  My name is Stefan Fabian and I enjoy solving complex problems with simple, robust solutions.
+  My journey started in middle school with a fascination for programming and app development.
+  At university, I came into contact with rescue robotics and discovered my passion for integrated cyber-physical systems.
+  What I found particularly interesting was building robust systems that have to work outside the lab, in unknown and unstructured environments.
 </p>
+<p>
+  During my time at the Technical University of Darmstadt, first as a student and later as a full-time doctoral researcher, I became an expert in C++ and ROS.
+  I architected and implemented software systems for ground robots.
+  I also developed multiple open-source libraries and reusable software components for robotics applications, including novel mapping and navigation algorithms, ROS message introspection, operator interfaces, and video transmission.
+  Later, I ventured into hardware design and prototyping, where I conceived, designed, and managed the construction of wheeled and tracked ground robot demonstrators and research platforms.
+</p>
+<div class="with-image">
+  <p>
+    The highlight for me was the development of Athena, an open-hardware tracked rescue robot, where I led the mechanical, electrical, and software design.
+    The challenge was to build a lightweight robot with comprehensive sensor coverage, great mobility, and strong manipulation enabling cutting-edge rescue robotics research.
+    We had to achieve this on a limited budget and with a small team of students who, albeit highly motivated and competent, also had other responsibilities.
+    I learned a lot about project management, as well as hands-on hardware design and prototyping, and had to find creative solutions in manufacturing.
+    For example, the robot's locomotion system is based on standard conveyor belts with custom-machined inserts to screw in the profiles from the top, making them easy to replace and cheap to repair.
+    Despite these constraints, we built a first prototype in six months and refined it into a highly capable and robust robot in one and a half years.
+  </p>
+  <img src="{{ '/assets/img/athena-profile-mounting.png' | relative_url }}" alt="Exploded drawing of a track profile screwed from the top through the conveyor belt into threaded inserts below"/>
+</div>
+
+<div class="card">
+  <p>
+    <strong>I am currently looking for new challenges and job opportunities.</strong>
+    If you need someone creative, with strong experience in robotics and software development, as well as hardware design and prototyping, I would love to hear from you:
+    write me an e-mail ({% include email.html data="t92Yu4WYpJWYm5WYmVGdzBEdjFGdu92Y" %})
+    or message me on <a href="https://www.linkedin.com/in/{{ site.linkedin }}" target="_blank">LinkedIn</a>.
+  </p>
+</div>
 
 
 <h2>Open-Source Projects</h2>
@@ -35,4 +61,21 @@ layout: default
   {% include event.html name=event.name %}
 {% endfor %}
 </div>
+
+<h2>Publications</h2>
+<ul class="publications">
+{% assign publications = site.publications | sort:"date" %}
+{% for pub in publications reversed %}
+  <li>
+    <span class="pub-year">{{ pub.date | date: '%Y' }}</span>
+    <div>
+      <strong>{{ pub.title }}</strong><br/>
+      {{ pub.authors | replace: "Stefan Fabian", '<span class="me">Stefan Fabian</span>' }}<br/>
+      <em>{{ pub.venue }}</em>
+      <span class="pub-type">{{ pub.type }}</span>
+      {% for link in pub.links %}<a href="{{ link.url }}">[{{ link.label }}]</a> {% endfor %}
+    </div>
+  </li>
+{% endfor %}
+</ul>
 

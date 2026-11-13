@@ -59,3 +59,8 @@ document.querySelectorAll("pre.code").forEach(pre => {
     }, 4000)
   })
 })
+
+// Close skill dialogs when clicking the backdrop
+document.querySelectorAll("dialog.skill-dialog").forEach(dialog => {
+  dialog.addEventListener("click", evt => { if (evt.target === dialog) dialog.close() })
+})
