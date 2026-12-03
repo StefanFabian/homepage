@@ -16,4 +16,8 @@ The GitHub star counts shown next to the open-source projects are images provide
 Your browser loads them directly from their servers, which transmits your IP address to them.
 Please refer to the [Shields.io Privacy Policy](https://shields.io/privacy) for information on how they handle this data.
 
+Videos are hosted on YouTube and embedded in privacy-enhanced mode (youtube-nocookie.com).
+Nothing is loaded from YouTube until you click on a video link; from then on, your browser connects to YouTube and Google servers, which transmits your IP address to them.
+Please refer to the [Google Privacy Policy](https://policies.google.com/privacy) for information on how they handle this data.
+
 All other content, including fonts, icons and scripts, is served from this website itself.

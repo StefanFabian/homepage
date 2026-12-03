@@ -64,3 +64,20 @@ document.querySelectorAll("pre.code").forEach(pre => {
 document.querySelectorAll("dialog.skill-dialog").forEach(dialog => {
   dialog.addEventListener("click", evt => { if (evt.target === dialog) dialog.close() })
 })
+
+// Play YouTube links in a popup; the iframe is only created on click so YouTube is not contacted before
+const videoDialog = document.getElementById("video-dialog")
+document.querySelectorAll('a[href^="https://youtu.be/"]').forEach(link => {
+  link.addEventListener("click", evt => {
+    evt.preventDefault()
+    let iframe = document.createElement("iframe")
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + new URL(link.href).pathname.slice(1) + "?autoplay=1"
+    iframe.title = link.innerText
+    iframe.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture"
+    iframe.allowFullscreen = true
+    videoDialog.replaceChildren(iframe)
+    videoDialog.showModal()
+  })
+})
+videoDialog.addEventListener("click", evt => { if (evt.target === videoDialog) videoDialog.close() })
+videoDialog.addEventListener("close", () => videoDialog.replaceChildren()) // stops playback

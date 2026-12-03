@@ -333,6 +333,25 @@ a:hover:has( .card) {
   }
 }
 
+// YouTube player popup, click on the backdrop or Esc closes
+.video-dialog {
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  background: #000;
+  border-radius: 4px;
+
+  &::backdrop { background: rgba(0, 0, 0, 0.7); }
+
+  iframe {
+    display: block;
+    width: min(calc(100vw - 3em), calc((100vh - 3em) * 16 / 9), 1280px);
+    aspect-ratio: 16 / 9;
+    border: none;
+  }
+}
+
 .event {
   display: flex;
   flex-direction: row;
